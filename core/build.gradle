@@ -1,5 +1,6 @@
 apply plugin: 'java-library'
 
 dependencies {
-    api "com.badlogicgames.gdx:gdx:1.9.10"
+    api "com.badlogicgames.gdx:gdx:1.9.12"
+    api "com.badlogicgames.gdx:gdx-freetype:1.9.12"
 }
