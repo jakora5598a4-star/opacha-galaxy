@@ -1,0 +1,11 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+}
+allprojects {
+    repositories { google(); mavenCentral() }
+}
+subprojects {
+    apply plugin: 'java'
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+}
