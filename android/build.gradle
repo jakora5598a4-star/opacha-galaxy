@@ -1,0 +1,55 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'yio.tro.opacha'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'yio.tro.opacha'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}
+
+configurations { natives }
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-android:1.9.12"
+    implementation "com.badlogicgames.gdx:gdx-freetype:1.9.12"
+
+    natives "com.badlogicgames.gdx:gdx-platform:1.9.12:natives-armeabi-v7a"
+    natives "com.badlogicgames.gdx:gdx-platform:1.9.12:natives-arm64-v8a"
+    natives "com.badlogicgames.gdx:gdx-freetype-platform:1.9.12:natives-armeabi-v7a"
+    natives "com.badlogicgames.gdx:gdx-freetype-platform:1.9.12:natives-arm64-v8a"
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('JniLibFolders')) {
+        task.dependsOn 'copyAndroidNatives'
+    }
+}
+
+tasks.register('copyAndroidNatives') {
+    doLast {
+        configurations.natives.files.each { file ->
+            copy {
+                from zipTree(file)
+                into 'src/main/jniLibs'
+                include 'lib/**'
+                eachFile { details ->
+                    details.path = details.path.replaceFirst('^lib/', '')
+                }
+                includeEmptyDirs = false
+            }
+        }
+    }
+}
