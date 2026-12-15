@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  desktop-compile:
+  android-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout project
@@ -25,5 +25,11 @@ jobs:
           gradle-version: '8.7'
       - name: Import original source and assets
         run: bash scripts/import-original-source.sh
-      - name: Compile original game
-        run: gradle :desktop:compileJava --no-daemon
+      - name: Build Android debug APK
+        run: gradle :android:assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: opacha-mda-personal-debug-apk
+          path: android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
