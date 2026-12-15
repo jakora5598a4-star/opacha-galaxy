@@ -2,8 +2,9 @@ apply plugin: 'application'
 
 dependencies {
     implementation project(':core')
-    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:1.9.10"
-    runtimeOnly "com.badlogicgames.gdx:gdx-platform:1.9.10:natives-desktop"
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:1.9.12"
+    runtimeOnly "com.badlogicgames.gdx:gdx-platform:1.9.12:natives-desktop"
+    runtimeOnly "com.badlogicgames.gdx:gdx-freetype-platform:1.9.12:natives-desktop"
 }
 
 application {
