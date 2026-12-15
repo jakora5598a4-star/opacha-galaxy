@@ -1,15 +1,30 @@
-# Opacha Galaxy
+# Opacha Galaxy — personal non-commercial port
 
-لعبة استراتيجية فضائية مستقلة بآليات السيطرة على الكواكب، ببرمجة ورسومات أصلية.
+This branch is a LibGDX project scaffold for a personal, non-commercial port based on the original
+[yiotro/Opacha-mda source repository](https://github.com/yiotro/Opacha-mda).
 
-## التشغيل
-افتح index.html في المتصفح، أو انشر المستودع عبر GitHub Pages.
+The upstream repository intentionally omits Gradle and platform launcher files. Its README asks
+modders to create a working LibGDX project, then place the supplied `src` and `assets` inside it.
+This branch provides that project scaffold and a repeatable import script.
 
-## التحكم
-- اختر كوكبك الأزرق ثم اضغط كوكب الهدف لإرسال نصف القوات.
-- يمكنك السحب من كوكبك إلى الهدف.
-- استخدم أزرار إرسال 50% أو إرسال الكل.
-- الكواكب المملوكة تنتج قوات تلقائياً، والخصم يهاجم بذكاء أساسي.
-- بعد الفوز انتقل إلى مرحلة أصعب.
+## Import original files
 
-المشروع لا يحتوي على ملفات أو رسومات من اللعبة الأصلية.
+Run:
+
+```bash
+bash scripts/import-original-source.sh
+```
+
+The script copies upstream Java sources into `core/src/main/java` and game assets into
+`android/assets`. The upstream project remains the source of those files.
+
+## Initial build check
+
+```bash
+gradle :desktop:compileJava
+```
+
+This is an initial desktop compilation target. Android packaging and browser deployment are
+separate follow-up tasks; neither is claimed complete yet.
+
+Keep this port non-commercial and retain upstream attribution and notices.
