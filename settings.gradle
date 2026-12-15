@@ -1,2 +1,2 @@
 rootProject.name = 'opacha-galaxy'
-include 'core', 'desktop'
+include 'core', 'desktop', 'android'
