@@ -8,8 +8,8 @@ android {
         applicationId 'yio.tro.opacha'
         minSdk 23
         targetSdk 28
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 3
+        versionName '1.0.2'
     }
 
     sourceSets {
@@ -42,28 +42,35 @@ tasks.register('copyAndroidNatives') {
     doLast {
         delete 'src/main/jniLibs'
         configurations.natives.files.each { archive ->
+            def abi = archive.name.contains('natives-arm64-v8a') ? 'arm64-v8a' :
+                      archive.name.contains('natives-armeabi-v7a') ? 'armeabi-v7a' : null
+            if (abi == null) {
+                throw new GradleException("Cannot determine Android ABI from native archive: ${archive.name}")
+            }
+
+            def soFiles = zipTree(archive).matching { include '**/*.so' }.files
+            if (soFiles.isEmpty()) {
+                throw new GradleException("No .so files found in native archive: ${archive.name}")
+            }
+
             copy {
                 from zipTree(archive)
                 include '**/*.so'
                 eachFile { details ->
-                    def parts = details.path.split('/')
-                    def abi = parts.find { it in ['armeabi-v7a', 'arm64-v8a'] }
-                    if (abi == null) {
-                        details.exclude()
-                    } else {
-                        details.path = "${abi}/${details.name}"
-                    }
+                    details.path = "${abi}/${details.name}"
                 }
                 includeEmptyDirs = false
                 into 'src/main/jniLibs'
             }
+            println "Extracted ${soFiles.size()} native library file(s) for ${abi} from ${archive.name}"
         }
 
-        def nativeFiles = fileTree('src/main/jniLibs') { include '**/*.so' }.files
-        if (nativeFiles.isEmpty()) {
-            throw new GradleException("No Android .so native libraries were extracted from LibGDX dependencies")
+        ['arm64-v8a', 'armeabi-v7a'].each { abi ->
+            def filesForAbi = fileTree("src/main/jniLibs/${abi}") { include '*.so' }.files
+            if (filesForAbi.isEmpty()) {
+                throw new GradleException("No Android native .so libraries were extracted for ${abi}")
+            }
         }
-        println "Extracted Android native libraries: " + nativeFiles.collect { it.name }.sort().join(', ')
     }
 }
 
