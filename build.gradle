@@ -1,11 +1,14 @@
 buildscript {
     repositories { google(); mavenCentral() }
+    dependencies { classpath "com.android.tools.build:gradle:8.6.1" }
 }
 allprojects {
     repositories { google(); mavenCentral() }
 }
 subprojects {
-    apply plugin: 'java'
-    sourceCompatibility = 1.8
-    targetCompatibility = 1.8
+    if (name != 'android') {
+        apply plugin: 'java'
+        sourceCompatibility = 1.8
+        targetCompatibility = 1.8
+    }
 }
