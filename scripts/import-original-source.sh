@@ -156,9 +156,11 @@ atlas.save(atlas_path, optimize=True)
 
 # Deep violet gameplay backdrop with tiny, restrained stars.
 bg_path = assets / "game/background/main.png"
-if bg_path.exists():
+try:
     w,h=Image.open(bg_path).size
-else:
+except Exception:
+    # Some upstream packed PNG assets carry metadata Pillow does not decode;
+    # replacing the full background is intentional, so use a safe canvas size.
     w=h=1024
 bg=Image.new("RGB",(w,h))
 bp=bg.load()
@@ -179,9 +181,9 @@ bg.save(bg_path,optimize=True)
 
 # Calm ivory-lavender menu backdrop.
 menu_path=assets / "menu/def_background.png"
-if menu_path.exists():
+try:
     mw,mh=Image.open(menu_path).size
-else:
+except Exception:
     mw=mh=1024
 menu=Image.new("RGB",(mw,mh))
 mp=menu.load()
