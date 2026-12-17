@@ -23,7 +23,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Import original source and assets
+      - name: Install image processing dependency
+        run: python3 -m pip install --user pillow
+      - name: Import original source and apply visual theme
         run: bash scripts/import-original-source.sh
       - name: Build Android debug APK
         run: gradle :android:assembleDebug --no-daemon
